@@ -13,5 +13,12 @@ private:
     void liberar_lectura() override;
     void liberar_escritura() override;
 
+    // variables de sincronizacion
+    std::condition_variable cv_lectores;
+    std::condition_variable cv_escritores;
+
     // TODO R3
+    bool escritor_activo = false;
+    int lectores_esperando = 0;
+    int lectores_activos = 0;
 };

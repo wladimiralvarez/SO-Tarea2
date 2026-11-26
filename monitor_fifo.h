@@ -1,5 +1,5 @@
 #pragma once
-
+#include <deque>
 #include "monitor_rw.h"
 
 // política justa con turnos
@@ -15,5 +15,22 @@ private:
     long asignar_turno() override;
 
     // TODO R5
+
+    enum class TipoSolicitud {
+        Lectura,
+        Escritura
+    };
+    // Struct útil para representar a escritores y lectores con su turno respectivo dentro de la cola.
+    struct Solicitud {
+        long turno;
+        TipoSolicitud tipo;
+    };
+
+    std::condition_variable cv;
+    std::deque<Solicitud> cola;
+
     long siguiente_turno = 0;
+
+    int lectores_activos = 0;
+    bool escritor_activo = false;
 };
