@@ -4,9 +4,12 @@
 #include <atomic>
 #include <cstdint>
 
-// prioridad de escritores con atómicos y CAS
+
 class ControlAtomicoRW : public ControlRW {
 public:
+    ControlAtomicoRW() = default;
+    ~ControlAtomicoRW() override = default;
+
     void entrar_lectura() override;
     void salir_lectura() override;
     void entrar_escritura() override;
