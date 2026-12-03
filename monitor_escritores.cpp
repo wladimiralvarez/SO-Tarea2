@@ -25,14 +25,14 @@ void MonitorEscritores::admitir_escritura(std::unique_lock<std::mutex>& lk, long
 void MonitorEscritores::liberar_lectura() {
     lectores_activos--;
     // dado que los escritores solo pueden entrar cuando no hay lectores, notificamos solo en ese  momento
-    if(lectores_activos == 0) cv_escritores.notify_all();
+    if(lectores_activos == 0) cv_escritores.notify_one();
 }
 
 void MonitorEscritores::liberar_escritura() {
     escritor_activo = false; // ya no está activo el escritor
     // si es que hay escritores esperando, los notificamos. si es que no, recien pueden pasar los lectores
     if(escritores_esperando > 0){
-        cv_escritores.notify_all();
+        cv_escritores.notify_one();
     } else{
         cv_lectores.notify_all();
     }

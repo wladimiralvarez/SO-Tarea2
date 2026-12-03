@@ -13,3 +13,4 @@ struct ResultadoVerificacion {
 };
 
 ResultadoVerificacion verificar_traza(const std::vector<AnotacionTraza>& traza, Politica politica);
+void ver_traza(const std::vector<AnotacionTraza>& traza);

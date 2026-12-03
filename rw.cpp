@@ -272,6 +272,8 @@ int main(int argc, char* argv[]) {
         std::cout << "politica_ok=" << (v.ok ? "SI" : "NO") << "\n"
                   << "evidencia=" << v.evidencia << "\n";
         if (!v.ok) std::cout << "regla_incumplida: anotación " << v.anotacion << ": " << v.regla << "\n";
+        std::cout << "Traza :" << std::endl;
+        // ver_traza(monitor->obtener_traza());
     }
 
     return correcto ? 0 : 2;

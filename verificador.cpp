@@ -1,4 +1,5 @@
 #include "verificador.h"
+#include <iostream>
 
 ResultadoVerificacion verificar_traza(const std::vector<AnotacionTraza>& traza, Politica politica) {
     ResultadoVerificacion r;
@@ -83,4 +84,32 @@ ResultadoVerificacion verificar_traza(const std::vector<AnotacionTraza>& traza, 
         incumplir(n, "traza incompleta: quedan solicitudes sin terminar");
 
     return r;
+}
+void ver_traza(const std::vector<AnotacionTraza>& traza){
+    
+    const long n = static_cast<long>(traza.size());
+    for (long i = 0; i < n; ++i) {
+        const AnotacionTraza& a = traza[i];
+        const bool lectora = a.tipo == Tipo::Lectora;
+        std::cout << "Hebra " << a.hebra << " ";
+        if(lectora){
+            std::cout << "lectora ";
+        } else{
+            std::cout << "escritora ";
+        }
+        switch (a.accion) {
+        case Accion::Pide:
+            std::cout << "pide entrar ";
+            break;
+
+        case Accion::Entra:
+            std::cout << "entra ";
+            break;
+
+        case Accion::Sale:
+            std::cout << "sale ";
+            break;
+        }
+        std::cout << "\n";
+    }
 }
